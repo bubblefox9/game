@@ -1,0 +1,9 @@
+#img_hatter {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    object-fit: cover; /* Nem torzítja el a képet, arányosan kitölti a teret */
+    z-index: 0;
+}
