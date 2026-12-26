@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Ruhák</title>
+
+ <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+ <div id="stage">
+ <img src="sablon magyar péter átméretezett.png" id="img_model" style="position: absolute; top: 250px; left: 950px;">
+
+ <img src="játék/hátterek/háttér1.png" id="img_hatter">
+ <img src="játék/fejek/üres ruha.png" id="img_fej" style="position: absolute; top: 250px; left: 950px;">
+ <img src="játék/hajak/üres ruha.png" id="img_haj" style="position: absolute; top: 250px; left: 950px;">
+ <img src="játék/pulóverek/üres ruha.png" id="img_pulover" style="position: absolute; top: 250px; left: 950px;">
+ <img src="játék/blúzok/üres ruha.png" id="img_bluz" style="position: absolute; top: 250px; left: 950px;">
+ <img src="játék/pólók/üres ruha.png" id="img_polo" style="position: absolute; top: 250px; left: 950px;">
+ <img src="játék/öltönyök/sablon öltöny kabát fekete.png" id="img_oltony" style="position: absolute; top: 250px; left: 950px;">
+ <img src="játék/ruhák/üres ruha.png" id="img_ruha" style="position: absolute; top: 240px; left: 950px;">
+ <img src="játék/esküvői ruhák/üres ruha.png" id="img_eskuvoiruha" style="position: absolute; top: 240px; left: 950px;">
+ <img src="játék/nadrágok/sablon öltöny nadrág fekete.png" id="img_nadrag" style="position: absolute; top: 250px; left: 950px;">
+ <img src="játék/szoknyák/üres ruha.png" id="img_szoknya" style="position: absolute; top: 250px; left: 950px;">
+ <img src="játék/harisnyák/sablon harisnya zokni zöld kutyás karácsonyi.png" id="img_harisnya" style="position: absolute; top: 250px; left: 950px;">
+ </div>
+
+ <div class="buttons">
+ <button onclick="changeImage('fej')">Karakter</button>
+ <button onclick="changeImage('hatter')">Háttér</button>
+ <button onclick="changeImage('haj')">Haj</button>
+ <button onclick="changeImage('pulover')">Pulóver</button>
+ <button onclick="changeImage('bluz')">Blúz</button>
+ <button onclick="changeImage('polo')">Póló</button>
+ <button onclick="changeImage('oltony')">Öltöny</button>
+ <button onclick="changeImage('ruha')">Ruha</button>
+ <button onclick="changeImage('eskuvoiruha')">Esküvői ruha</button>
+ <button onclick="changeImage('nadrag')">Nadrág</button>
+ <button onclick="changeImage('szoknya')">Szoknya</button>
+ <button onclick="changeImage('harisnya')">Harisnya</button>
+ </div>
+
+ <script>
+ const items = {
+ hatter: ["játék/hátterek/háttér1", "játék/hátterek/háttér2", "játék/hátterek/háttér3", "játék/hátterek/háttér4", "játék/hátterek/háttér5", "játék/hátterek/háttér6", "játék/hátterek/háttér7", "játék/hátterek/háttér8"],
+ fej: ["játék/fejek/sablon radnai márk fej", "játék/fejek/sablon radnai gergő fej", "játék/fejek/üres ruha"],
+ haj: ["játék/hajak/sablon haj barna rövid bob", "játék/hajak/sablon haj szivárványos hosszú", "játék/hajak/sablon haj barna hosszú", "játék/hajak/sablon haj barna lófarok", "játék/hajak/sablon haj barna középhosszú", "játék/hajak/sablon haj barna rövid konty", "játék/hajak/sablon haj szőke félhosszú", "játék/hajak/sablon haj szőke hosszú", "játék/hajak/sablon haj vörös félhosszú", "játék/hajak/sablon haj vörös hosszú", "játék/hajak/üres ruha"],
+ pulover: ["játék/pulóverek/sablon pulóver fekete garbó", "játék/pulóverek/sablon pulóver lila kötött", "játék/pulóverek/sablon pulóver piros fehér karácsonyi", "játék/pulóverek/üres ruha"],
+ bluz: ["játék/blúzok/sablon blúz fehér hosszú ujjú", "játék/blúzok/sablon blúz fehér ujjatlan", "játék/blúzok/sablon blúz piros rövid ujjú", "játék/blúzok/üres ruha"],
+ polo: ["játék/pólók/sablon póló fehér féljetek", "játék/pólók/sablon póló fekete my goverment fucks me everyday", "játék/pólók/sablon póló fekete szivárványos orbán", "játék/pólók/üres ruha"],
+ oltony: ["játék/öltönyök/sablon öltöny kabát fekete", "játék/öltönyök/üres ruha"],
+ ruha: ["játék/ruhák/sablon ruha fehér félhosszú pöttyös vállpántos", "játék/ruhák/sablon ruha fehér hosszú hímzett virágos", "játék/ruhák/sablon ruha sötétkék rövid oldalpántos", "játék/ruhák/sablon ruha piros félhoszú pöttyös nyakpántos", "játék/ruhák/sablon ruha piros félhoszú pöttyös", "játék/ruhák/sablon ruha fehér rövid tündér", "játék/ruhák/sablon ruha piros hosszú dekoltázs", "játék/ruhák/sablon ruha hálóing rózsaszín rövid fodros", "játék/ruhák/sablon ruha fekete hosszú fodros", "játék/ruhák/sablon ruha fekete rövid fűzős", "játék/ruhák/sablon ruha kék félhosszú fodros", "játék/ruhák/sablon ruha kék hosszú virágos", "játék/ruhák/sablon ruha lila hosszú virágos", "játék/ruhák/sablon ruha rózsaszín hosszú virágos", "játék/ruhák/sablon ruha rózsaszín hosszú aranyozott", "játék/ruhák/sablon ruha lila félhosszú fodros", "játék/ruhák/üres ruha"],
+ eskuvoiruha: ["játék/esküvői ruhák/sablon ruha fehért hosszú esküvő gyöngyös", "játék/esküvői ruhák/sablon ruha fehér hosszú esküvő pánt nélküli", "játék/esküvői ruhák/sablon ruha fehér hosszú esküvő toll mintás", "játék/esküvői ruhák/sablon ruha fehér hosszú esküvő virág mintás", "játék/esküvői ruhák/sablon ruha fehér hosszú esküvő virág mintás pánt nélküli", "játék/esküvői ruhák/üres ruha"],
+ nadrag: ["játék/nadrágok/sablon farmer kék lyukas", "játék/nadrágok/sablon farmer kék", "játék/nadrágok/sablon leggings fekete", "játék/nadrágok/sablon nadrág melegítő szürke", "játék/nadrágok/sablon öltöny nadrág fekete", "játék/nadrágok/sablon öltöny nadrág sötétkék", "játék/nadrágok/üres ruha", "játék/nadrágok/sablon nadrág fekete koponyás"],
+ szoknya: ["játék/szoknyák/sablon szoknya barna rövid", "játék/szoknyák/sablon szoknya piros fekete rövid kockás", "játék/szoknyák/sablon szoknya türkiz rövid masnival", "játék/szoknyák/üres ruha"],
+ harisnya: ["játék/harisnyák/sablon harisnya fekete gyöngyös", "játék/harisnyák/sablon harisnya fekete hálós", "játék/harisnyák/sablon harisnya fehér", "játék/harisnyák/sablon harisnya zokni zöld kutyás karácsonyi", "játék/harisnyák/üres ruha"]
+ };
+
+ const index = {};
+ for (const key in items) {
+ index[key] = 0;
+ }
+
+ function changeImage(category) {
+ index[category] = (index[category] + 1) % items[category].length;
+
+ const img = document.getElementById('img_' + category);
+ img.src = items[category][index[category]] + ".png";
+ }
+ </script>
+</body>
+</html>
